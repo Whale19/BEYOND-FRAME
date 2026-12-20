@@ -1,0 +1,22 @@
+#source{position:absolute;inset:0;width:100%;height:100%;background:#080812;object-fit:contain;display:none}
+main.movie #source{display:block}
+main.movie #art,main.movie #shine,main.movie footer{display:none}
+main.movie #stage{cursor:pointer}
+main.movie:not(.wide) #transport{display:flex}
+#transport{display:none;align-items:center;width:var(--width);height:var(--bar);padding:0 3vw;gap:16px}
+#transport button{padding:0 6px}
+time{font-variant-numeric:tabular-nums;font-size:13px;color:#e5dffb;letter-spacing:1px}
+input{flex:1;accent-color:#f5bef8;cursor:pointer;min-width:45px}
+#views{display:flex;border-radius:28px;padding:3px;background:#ffffff0c;border:1px solid #c4bff02b}
+#views button{height:32px;font-size:13px;color:#c1bace}
+#views button[aria-pressed=true]{color:#200f32;background:linear-gradient(102deg,#f9dcff,#ccceff);font-weight:550}
+#views svg{width:17px;height:17px}
+main.wide.movie.awake #transport,main.wide.movie #transport:focus-within{display:flex;position:absolute;height:58px;bottom:0;z-index:3;background:linear-gradient(transparent,#070711c9)}
+main.wide.movie:not(.awake) #stage{cursor:none}
+main.wide header:not(:hover):not(:focus-within){pointer-events:none}
+main.wide.awake header{pointer-events:auto}
+main.wide header{height:64px}
+#status{font-size:14px}
+@media(max-width:660px){#views button{font-size:12px;padding:0 9px}#views svg{display:none}.brand b{font-size:15px}.brand svg{width:20px}.controls{gap:2px}header{padding:0 8px}#full{width:30px}.brand{gap:4px}#transport{gap:7px}}
+@media(max-width:369px){.brand svg{display:none}.brand b{letter-spacing:0}#views button{padding:0 6px}}
+@media(max-height:520px) and (orientation:landscape){main.movie:not(.wide) #transport{position:absolute;bottom:0;height:42px;background:#07071980}}

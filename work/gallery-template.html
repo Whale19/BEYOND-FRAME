@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>空间海报 · 五部 2.5D 互动作品</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--tone:#92dfff;font:15px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#090b12;color:#f8f9ff;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 40% 22%,var(--tone),transparent 69%);opacity:.13}
+main{width:min(92%,1480px,calc((100vh - 210px)*1.80));min-width:min(790px,92%);margin:auto;padding:clamp(20px,3.5vh,45px) 0}
+header,footer,.label,.tools,h1,.actions,button,.counter,.start{display:flex;align-items:center}
+header,footer,.label{justify-content:space-between}
+header{margin:0 0 22px}h1{font-size:clamp(20px,1.55vw,28px);font-weight:600;margin:0;letter-spacing:.14em;gap:12px}h1 svg{width:34px;color:var(--tone)}
+.eyebrow,.counter,.num{font:12px ui-monospace,monospace;letter-spacing:.14em}
+.eyebrow{border-left:1px solid #ffffff40;padding:2px 0 2px 16px;margin-left:4px;color:#bcc4da}
+svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tools{gap:10px}.counter{gap:9px;color:#a3a9b9;margin-right:10px}.counter strong{color:var(--tone);font-size:16px}
+button,a{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}button{font:inherit;justify-content:center;border:0;padding:0;background:transparent}
+.tools button{border:1px solid #ffffff40;border-radius:50%;width:36px;height:36px}
+.tools button:hover,#copy:hover{color:var(--tone);border-color:var(--tone)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--tone);outline-offset:3px}
+#feature{display:block;position:relative;aspect-ratio:2796/1290;overflow:hidden;border-radius:15px;background:#101527;box-shadow:0 18px 50px #0004;isolation:isolate}
+#cover{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:-2}
+#feature:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#040611e3 0%,#05071650 22%,transparent 46%);box-shadow:inset 0 0 0 1px #fff2;border-radius:inherit;z-index:-1}
+.label{position:absolute;inset:auto 3.4% 6% 3.4%;align-items:flex-end}
+h2{margin:0;letter-spacing:.1em;font-size:clamp(32px,3.6vw,62px);font-weight:610;text-shadow:0 2px 15px #0006;line-height:1.2}
+.start{gap:18px;border-radius:28px;color:#081122;background:var(--tone);font-size:15px;font-weight:600;letter-spacing:.06em;padding:13px 22px;transition:transform .2s}
+#feature:hover .start{transform:translateY(-3px)}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.25vw,24px);margin-top:24px}
+nav a{display:block}nav img{width:100%;aspect-ratio:2796/1290;display:block;object-fit:cover;border-radius:7px;opacity:.76;transition:opacity .16s}
+nav a[aria-current=true] img,nav a:hover img{outline:2px solid var(--tone);outline-offset:3px;opacity:1}
+.caption{display:flex;gap:10px;align-items:baseline;margin-top:11px;color:#c7cedc;font-weight:500;letter-spacing:.05em}
+.num{color:#8993a9;font-size:11px}nav a[aria-current=true] .num{color:var(--tone)}nav a[aria-current=true] .caption{color:white}
+footer{border-top:1px solid #ffffff1c;margin-top:22px;padding-top:14px;color:#adb7ca;font-size:13px;letter-spacing:.04em;gap:10px;flex-wrap:wrap}
+#copy{gap:7px;color:#cbd2e4}#copy svg{width:16px}
+#manual{width:100%;background:#101924;color:white;padding:10px;border:1px solid #ffffff33;border-radius:6px}
+@media(max-width:760px){.eyebrow{display:none}main{width:92%;padding-top:20px}header{margin-bottom:16px}.counter{gap:3px;margin:0;font-size:11px}.counter strong{font-size:13px}.tools{gap:7px}.tools button{width:30px;height:30px}h1{gap:7px;font-size:18px}h1 svg{width:26px}#feature{border-radius:10px}.label{bottom:8%}h2{font-size:clamp(21px,5.8vw,34px)}.start{font-size:12px;gap:5px;padding:7px 12px}.start svg{width:15px}nav{grid-template-columns:repeat(2,1fr);gap:18px 14px;margin-top:21px}.caption{margin-top:7px;font-size:14px}footer{font-size:12px;line-height:1.7}}
+</style>
+</head>
+<body>
+<main>
+<header><h1><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m2 11 16-8 16 8-16 8z" fill="currentColor" fill-opacity=".22"/><path d="m2 18 16 8 16-8M2 25l16 8 16-8"/></svg>空间海报<span class="eyebrow">2.5D INTERACTIVE POSTERS</span></h1>
+<div class="tools"><div class="counter"><strong id="index">01</strong> / 05</div>
+<button aria-label="上一张" id="prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button aria-label="下一张" id="next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></header>
+<a id="feature"><img id="cover" alt=""><div class="label"><h2 id="heading"></h2><span class="start">进入互动 <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div></a>
+<nav aria-label="五张互动海报" id="items"></nav>
+<footer><span>点击封面进入互动，使用浏览器后退键返回合集。</span><button id="copy"><svg viewBox="0 0 24 24"><path d="M9 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m4 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span id="info" aria-live="polite">复制当前作品的本机链接</span></button><input id="manual" readonly hidden aria-label="当前作品的本机链接"></footer>
+</main>
+<script>
+const data=/*POSTERS*/, el=id=>document.getElementById(id), fmt=i=>String(i+1).padStart(2,'0');
+let current=-1, timer;
+const links=data.map((item,i)=>{
+ const link=document.createElement('a'); link.href=item.file;
+ const image=document.createElement('img');image.alt='';image.src=item.src;
+ let title=document.createElement('span');title.className='caption';
+ title.innerHTML='<span class="num">'+fmt(i)+'</span>'+item.name;
+ link.append(image,title);
+ link.onpointerenter=e=>{if(e.pointerType==='mouse')show(i)};
+ link.onfocus=()=>show(i);
+ el('items').appendChild(link);return link
+});
+function show(i){
+ i=(i+data.length)%data.length;if(current===i)return;
+ current=i;let item=data[i];el('index').textContent=fmt(i);
+ document.body.style.setProperty('--tone',item.color);
+ el('feature').href=item.file;el('cover').src=item.src;el('heading').textContent=item.name;
+ links.forEach((l,j)=>l.setAttribute('aria-current',String(i===j)));
+ el('manual').hidden=true;el('info').textContent='复制当前作品的本机链接';
+}
+el('prev').onclick=()=>show(current-1);el('next').onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{
+ if(e.target===el('manual')||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1))}
+});
+el('copy').onclick=async()=>{
+ let field=el('manual');field.value=decodeURI(el('feature').href);clearTimeout(timer);
+ try{await navigator.clipboard.writeText(field.value);el('info').textContent='已复制，仅限这台电脑使用';timer=setTimeout(()=>el('info').textContent='复制当前作品的本机链接',2500)}
+ catch{field.hidden=false;field.focus();field.select();el('info').textContent='请手动复制下方地址'}
+};
+show(0);
+</script>
+</body></html>

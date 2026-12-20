@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=3,viewport-fit=cover">
+<title>霓光之城 · 2.5D 互动海报</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bar:clamp(52px,8vh,86px);--width:min(100vw,calc((100dvh - 2 * var(--bar)) * 2796 / 1290))}
+body{margin:0;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b0a15;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none}
+main{position:relative;height:100vh;height:100dvh;width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 17% 31%,#37214499,transparent 53%),radial-gradient(ellipse at 78% 81%,#1e254c70,transparent 52%),#0b0a15}
+header,footer{display:flex;align-items:center;justify-content:space-between;width:var(--width);height:var(--bar);padding:0 clamp(14px,2.8vw,48px)}
+.brand,.controls,button,.tips,.tips span{display:flex;align-items:center}
+.brand{gap:13px}
+.brand b{font-size:clamp(17px,1.4vw,23px);letter-spacing:.15em;font-weight:600}
+.brand small{letter-spacing:.16em;font-size:12px;color:#c7bfdb;border-left:1px solid #ffffff3d;padding-left:16px;line-height:1.1}
+.controls{gap:12px}
+button{background:transparent;color:#f8f5ff;font:inherit;letter-spacing:.06em;cursor:pointer;border:none;justify-content:center;gap:8px;height:38px;border-radius:40px;padding:0 14px;transition:background .2s}
+button:hover,button:focus-visible{background:#ffffff1c;outline-color:#ffe2ff}
+button[aria-pressed=true]{background:#ffb4f420;color:#ffcefa}
+svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{width:36px;height:36px;stroke:none}
+#full{width:40px;padding:0}
+#full svg{width:21px;height:21px}
+#stage{width:var(--width);aspect-ratio:2796/1290;overflow:hidden;position:relative;touch-action:none;outline-offset:-3px;cursor:crosshair;background:#1e1830}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#shine{mix-blend-mode:screen}
+#status{position:absolute;inset:0;display:grid;place-items:center;background:#141022;color:#ffe7ff;letter-spacing:.15em}
+#status[hidden],.pause,.exit,.touch{display:none}
+#tour[aria-pressed=true] .play,main.wide .enter{display:none}
+#tour[aria-pressed=true] .pause,main.wide .exit{display:block}
+footer{justify-content:center;gap:24px;color:#d2cde2;font-size:13px;letter-spacing:.1em}
+.tips{gap:22px}.tips span{gap:8px}.tips span+span{border-left:1px solid #ffffff26;padding-left:22px}
+.tips svg{color:#dfb6f9}
+footer:before,footer:after{content:'';width:min(9vw,122px);height:1px;background:linear-gradient(90deg,transparent,#e0b3ff60)}
+footer:after{transform:rotate(180deg)}
+main.wide{background:#05050a;--width:min(100vw,calc(100dvh * 2796 / 1290))}
+main.wide header{position:absolute;top:0;z-index:3;width:100%;justify-content:flex-end;padding:12px;opacity:0;transition:opacity .25s}
+main.wide .brand,main.wide footer{display:none}
+main.wide header:hover,main.wide header:focus-within,main.wide.awake header{opacity:1}
+main.wide .controls{background:#0e092678;border-radius:30px;backdrop-filter:blur(12px);gap:2px}
+main.wide:not(.awake) #stage{cursor:none}
+@media(pointer:coarse),(max-width:560px){.mouse{display:none}.touch{display:flex}.brand small{display:none}.controls{gap:0}.brand{gap:6px}.brand svg{width:28px}.controls button{font-size:13px;padding:0 8px}.tips{gap:9px}footer{gap:10px;font-size:12px}.tips span+span{padding-left:10px}}
+@media(max-aspect-ratio:1/1){:root{--bar:76px}.brand small{display:none}}
+@media(max-height:520px) and (orientation:landscape){:root{--bar:42px;--width:min(100vw,calc((100dvh - var(--bar)) * 2796 / 1290))}footer{display:none}.brand svg{width:26px}button{height:34px}.brand b{font-size:16px}}
+</style>
+</head>
+<body>
+<main id="app">
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="color" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#97e5ff"/><stop offset=".55" stop-color="#f5dfff"/><stop offset="1" stop-color="#ff8dda"/></linearGradient></defs><g fill="url(#color)"><path d="M20 1Q21.5 17 33 20Q22 21 20 39Q18.5 23 7 20Q18 18 20 1"/><path d="M31 3Q31.7 8 36 9Q32 9.5 31 15Q30 10 26 9Q30 8 31 3"/></g><ellipse rx="20" ry="6.2" cx="20" cy="20" transform="rotate(-30 20 20)" stroke="url(#color)" stroke-width="1.3"/></svg><b>霓光之城</b><small>2.5D 互动海报</small></div>
+<div class="controls">
+<button type="button" id="tour" aria-pressed="false" title="自动巡游（空格）"><svg class="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.4L15.6 12 10 15.6Z" fill="currentColor"/></svg><svg class="pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 9v6m4-6v6"/></svg><span>自动巡游</span></button>
+<button type="button" id="full" title="全屏（F）" aria-label="全屏"><svg viewBox="0 0 24 24"><path class="enter" d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><path class="exit" d="M8 4v5H3m18 0h-5V4m0 16v-5h5M3 15h5v5"/></svg></button>
+</div>
+</header>
+<div id="stage" role="region" tabindex="0" aria-label="互动海报，可移动鼠标或拖动触摸屏改变视角，方向键移动视角，零键复位">
+<canvas id="art"></canvas><canvas id="shine"></canvas><div id="status">正在载入海报…</div>
+</div>
+<footer>
+<div class="tips mouse">
+<span><svg viewBox="0 0 24 24"><path d="M4 3l6 17 2.6-7.1L20 10Z"/></svg>移动鼠标探索</span>
+<span><svg viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 6v4"/></svg>滚轮缩放</span>
+<span><svg viewBox="0 0 24 24"><path d="M3.7 11a8.4 8.4 0 1 1 2.4 7M3.5 5.8V11h5.3"/></svg>双击复位</span>
+</div>
+<div class="tips touch"><span>滑动改变视角</span><span>双指缩放</span></div>
+</footer>
+</main>
+<script>
+"use strict";
+const atlas=__ATLAS__;
+const $=id=>document.getElementById(id);
+const app=$('app'),stage=$('stage'),art=$('art'),fx=$('shine'),tour=$('tour'),full=$('full');
+const W=2796,H=1290,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),{sin,cos,exp,PI}=Math;
+function s(a,b,x){let u=clamp((x-a)/(b-a));return u*u*(3-2*u)}
+const g=(x,y,w,h)=>exp(-((x/w)**2+(y/h)**2));
+let x=0,y=0,z=0,tx=0,ty=0,tz=0,automatic=false,t=0,phase=0,last=0,freeze=0;
+let gl=art.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:false});
+const rays=fx.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resize(){
+ let w=Math.min(W,Math.max(2,Math.round(stage.clientWidth*devicePixelRatio))),h=Math.round(w*H/W);
+ if(w===art.width && h===art.height)return;
+ art.width=w;art.height=h;fx.width=Math.min(w,1800);fx.height=Math.round(fx.width*H/W);
+ if(gl)gl.viewport(0,0,w,h);
+}
+new ResizeObserver(resize).observe(stage);resize();
+function vertex(l,x,y){
+ let d=0,rx=0,ry=0,hair=0;
+ if(l===0){
+ d=.09+.16*s(190,1250,y)+.14*g(x-460,y-720,430,360)+1.07*g(x-618,y-1180,410,245)+.71*g(x-36,y-830,225,580)+.48*g(x-1070,y-1220,360,180)+.58*g(x-763,y-770,170,173)+.25*g(x-1310,y-540,575,435);
+ ry=2*s(600,1080,y)
+ }else if(l===1){
+ d=.41+.19*s(520,1250,y)+.12*g(x-1030,y-98,380,400)+.52*g(x-790,y-770,214,241);ry=-6.6*s(1560,2220,x)
+ }else if(l===2){
+ d=.69+.27*s(1160,260,x)+.15*s(400,850,y);ry=s(1120,530,x)
+ }else if(l===3){
+ d=.74+.68*s(270,1240,y);rx=7*s(1600,2060,x)
+ }else if(l===4){
+ d=.78+.12*g(x-1290,y-422,137,122)+.064*g(x-1230,y-650,215,273)+.64*s(1290,850,x)*s(630,990,y)+.19*g(x-760,y-1060,420,295)-.23*s(1500,1940,x)*s(418,697,y);
+ hair=s(1450,1690,x)*s(1855,1780,x)*s(376,616,y)*s(860,723,y);
+ rx=-2.7*g(x-1208,y-453,135,120);ry=-3.7*g(x-1370,y-443,445,428)
+ }else d=x<1000?.68:.95+.60*s(335,836,y);
+ return [d,rx,ry,hair]
+}
+function setup(images){
+ const vs=`
+ attribute vec2 pos,uv;
+ attribute vec4 weight;
+ varying vec2 tex;
+ uniform vec4 cam;
+ uniform float layer;
+ void main(){
+ float t=cam.w, x=pos.x,y=pos.y,d=weight.x;
+ vec2 a=weight.yz;
+ if(layer<.5)a.y*=sin(t*2.+x*.005);
+ else if(layer<1.5)a.y=a.y*sin(2.*t+.0025*x)+2.7*sin(t);
+ else if(layer<2.5)a.y*=(-8.7*sin(2.*t+.0016*x)+3.*cos(t));
+ else if(layer<3.5)a.x*=sin(2.*t-y*.002);
+ else if(layer<4.5)a=a*sin(2.*t)+weight.w*vec2(8.*sin(2.*t-.008*y)+2.*sin(t*3.-.007*x),10.*cos(t*2.-.009*x)+3.*sin(t*3.-.015*y));
+ else a=vec2(14.*sin(t*2.-.007*y),18.*cos(t*2.-.009*x-.007*y));
+ vec2 ctr=vec2(1398.,645.);
+ float scale=(1.079+.225*cam.z)*(1.+(.012+.064*cam.z)*(d-.72));
+ vec2 p=(pos-ctr)*scale+cam.xy*(vec2(87.,37.)*(d-.69)-vec2(11.,2.))+vec2(0.,cam.z*49.);
+ float r=-.006*cam.x;
+ p=mat2(cos(r),sin(r),-sin(r),cos(r))*p+a;
+ gl_Position=vec4(p/vec2(1398.,-645.),0,1);
+ tex=uv;
+ }`;
+ const fs='precision mediump float; varying vec2 tex; uniform sampler2D sheet;void main(){gl_FragColor=texture2D(sheet,tex);}';
+ let p=gl.createProgram();
+ for(const [kind,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+ const u=gl.createShader(kind);gl.shaderSource(u,src);gl.compileShader(u);
+ if(!gl.getShaderParameter(u,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(u));
+ gl.attachShader(p,u)
+ }
+ gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+ gl.useProgram(p);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+ let camera=gl.getUniformLocation(p,'cam'),layer=gl.getUniformLocation(p,'layer');
+ let attrs=['pos','uv','weight'].map(n=>gl.getAttribLocation(p,n));attrs.forEach(a=>gl.enableVertexAttribArray(a));
+ const layers=images.map((img,l)=>{
+ const [X,Y,w,h]=atlas[l],nx=Math.ceil(w/21),ny=Math.ceil(h/21),data=[],tris=[];
+ for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
+ let u=i/nx,v=j/ny,px=X+u*w,py=Y+v*h;
+ data.push(px,py,u,v,...vertex(l,px,py));
+ if(i<nx&&j<ny){let k=j*(nx+1)+i;tris.push(k,k+1,k+nx+2,k,k+nx+2,k+nx+1)}
+ }
+ const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+ for(const a of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,a,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+ const vb=gl.createBuffer(),ib=gl.createBuffer();
+ gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(tris),gl.STATIC_DRAW);
+ return {tex,vb,ib,count:tris.length}
+ });
+ return ()=>{
+ gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform4f(camera,x,y,z,t);
+ layers.forEach(({tex,vb,ib,count},i)=>{
+ gl.uniform1f(layer,i);gl.bindTexture(gl.TEXTURE_2D,tex);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+ attrs.forEach((a,j)=>gl.vertexAttribPointer(a,j===2?4:2,gl.FLOAT,false,32,j*8));
+ gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)
+ })
+ }
+}
+function project(l,px,py){
+ let [d,rx,ry,hair]=vertex(l,px,py);
+ if(l===0)ry*=sin(t*2+px*.005);
+ if(l===1)ry=ry*sin(2*t+.0025*px)+2.7*sin(t);
+ if(l===2)ry*=(-8.7*sin(2*t+.0016*px)+3*cos(t));
+ if(l===3)rx*=sin(2*t-py*.002);
+ if(l===4){rx=rx*sin(2*t)+hair*(8*sin(t*2-py*.008)+2*sin(t*3-.007*px));ry=ry*sin(2*t)+hair*(10*cos(t*2-.009*px)+3*sin(t*3-.015*py))}
+ if(l===5){rx=14*sin(t*2-.007*py);ry=18*cos(t*2-.009*px-.007*py)}
+ let a=(1.079+.225*z)*(1+(.012+.064*z)*(d-.72)),r=-.006*x;
+ let u=(px-1398)*a+x*(87*(d-.69)-11),v=(py-645)*a+y*(37*(d-.69)-2)+z*49;
+ return [1398+cos(r)*u-sin(r)*v+rx,645+sin(r)*u+cos(r)*v+ry]
+}
+function simple(images,canvas){
+ const c=canvas.getContext('2d');
+ return ()=>{
+ c.setTransform(art.width/W,0,0,art.height/H,0,0);
+ images.forEach((img,i)=>{
+ let [lx,ly,w,h]=atlas[i],d=[.27,.5,.96,1,.85,1.43][i],k=1.079+.225*z;
+ c.drawImage(img,1398+(lx-1398)*k+x*83*(d-.75),645+(ly-645)*k+y*34*(d-.75)+45*z,w*k,h*k)
+ })
+ }
+}
+const sprites=['#ffa8e7','#98e5ff','#ffce7e'].map(color=>{
+ const b=document.createElement('canvas');b.width=b.height=128;let c=b.getContext('2d'),g=c.createRadialGradient(64,64,0,64,64,64);
+ g.addColorStop(0,'#fff');g.addColorStop(.13,color+'cc');g.addColorStop(.45,color+'38');g.addColorStop(1,color+'00');c.fillStyle=g;c.fillRect(0,0,128,128);return b
+});
+let seed=76;function rnd(){return (seed=seed*16807%2147483647)/2147483647}
+const sparks=Array.from({length:145},(_,i)=>[W*rnd(),H*rnd(),rnd(),rnd()*PI*2,i%3]);
+function light(){
+ const c=rays;c.setTransform(fx.width/W,0,0,fx.height/H,0,0);c.clearRect(0,0,W,H);
+ function dot([px,py],size,alpha,col,flare=false){
+ c.globalAlpha=clamp(alpha);c.drawImage(sprites[col],px-size,py-size,size*2,size*2);
+ if(flare){
+ c.save();c.translate(px,py);c.rotate(.17);c.drawImage(sprites[col],-size*2,-2.5,size*4,5);c.drawImage(sprites[1],-2,-size*.55,4,size*1.1);c.restore()
+ }}
+ for(let [px,py,d,a,col] of sparks){
+ let u=px+(d-.3)*x*158+(48+37*d)*cos(t+a),v=py+64*sin(t+a)+45*y*d+32*cos(2*t+a);
+ if(u>1100&&u<1600&&v>200&&v<560)continue;
+ let b=.13+.77*(.5+.5*sin(t*(1+col)+a))**3;
+ dot([u,v],4+d*d*14,b,col,d>.92)
+ }
+ for(let [l,u,v,r,p,i] of [[4,1462,319,102,2.6,2],[4,1747,149,76,4.4,0],[2,395,500,148,0,1],[3,2017,398,102,1.29,0],[0,573,181,100,.4,0],[4,1012,883,70,5,1],[4,852,1235,105,1.1,0],[4,568,1120,120,2,0]]){
+ let q=project(l,u,v),b=.5+.5*cos(p+t*2);dot(q,r*1.8,.2+.28*b,i);dot(q,r*.55,.12+.88*b**6,i,true)
+ }
+ for(let i=0;i<2;i++){
+ let a=(t/PI+i*.5)%1,b=1-a;
+ let pt=project(3,1588*b**3+6336*b*b*a+6993*b*a*a+1680*a**3,270*b**3+312*b*b*a+2091*b*a*a+1300*a**3);
+ dot(pt,64,sin(a*PI)**2,2,true)
+ }
+}
+function auto(on){
+ automatic=on;tour.setAttribute('aria-pressed',String(on));tour.querySelector('span').textContent=on?'停止巡游':'自动巡游';
+ if(on)phase=0;tx=ty=tz=0
+}
+function reset(){auto(false);freeze=performance.now()+130}
+function center(){if(!automatic)tx=ty=0}
+let wakeHandle;
+function wake(){app.classList.add('awake');clearTimeout(wakeHandle);wakeHandle=setTimeout(()=>app.classList.remove('awake'),1700)}
+function setWide(b){
+ app.classList.toggle('wide',b);full.title=b?'退出全屏（Esc）':'全屏（F）';full.setAttribute('aria-label',b?'退出全屏':'全屏');wake();requestAnimationFrame(resize)
+}
+async function expand(){
+ if(document.fullscreenElement)await document.exitFullscreen();
+ else if(app.classList.contains('wide'))setWide(false);
+ else {try{await app.requestFullscreen();setWide(true)}catch{setWide(true)}}
+}
+document.addEventListener('fullscreenchange',()=>setWide(!!document.fullscreenElement));
+app.addEventListener('pointermove',()=>{if(app.classList.contains('wide'))wake()});
+full.onclick=expand;tour.onclick=()=>auto(!automatic);
+const pointers=new Map();let startDist,startZ,lastTap=0;
+function mouse(e){
+ if(automatic||performance.now()<freeze)return;
+ const b=stage.getBoundingClientRect();
+ tx=clamp((e.clientX-b.left)/b.width*2-1,-1,1);
+ ty=clamp((e.clientY-b.top)/b.height*2-1,-1,1)
+}
+function distance(){
+ let [a,b]=pointers.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)
+}
+stage.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary&&e.pointerType==='mouse')return;
+ if(automatic)auto(false);
+ if(e.pointerType!=='mouse'){
+ stage.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);
+ if(pointers.size===2){startDist=distance();startZ=tz;lastTap=0;return}
+ let now=performance.now();if(lastTap&&now-lastTap<300){reset();lastTap=0;return}lastTap=now
+ }
+ mouse(e)
+});
+stage.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'){
+ if(!pointers.has(e.pointerId))return;
+ pointers.set(e.pointerId,e);
+ if(pointers.size>=2){tz=clamp(startZ+(distance()-startDist)/Math.max(80,stage.clientWidth*.4));return}
+ }
+ mouse(e)
+});
+function release(e){pointers.delete(e.pointerId);if(e.pointerType!=='mouse'&&!pointers.size)center()}
+stage.addEventListener('pointerup',release);stage.addEventListener('pointercancel',release);
+stage.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')center()});
+stage.addEventListener('wheel',e=>{
+ e.preventDefault();if(automatic)auto(false);tz=clamp(tz-e.deltaY*(e.deltaMode?0.045:0.0017))
+},{passive:false});
+stage.ondblclick=reset;
+window.addEventListener('blur',()=>{pointers.clear();center()});
+window.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();auto(!automatic)}
+ if(e.key.toLowerCase()==='f')expand();
+ if(e.key==='Escape'&&!document.fullscreenElement)setWide(false);
+ if(e.key==='0')reset();
+ if(e.key.startsWith('Arrow')||['+','-','='].includes(e.key)){
+ e.preventDefault();if(automatic)auto(false);
+ tx=clamp(tx+.28*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),-1,1);
+ ty=clamp(ty+.28*((e.key==='ArrowDown')-(e.key==='ArrowUp')),-1,1);
+ if(['+','-','='].includes(e.key))tz=clamp(tz+(e.key==='-'?-.12:.12))
+ }
+});
+Promise.all(atlas.map(async row=>{
+ let im=new Image();im.src=row[4];await im.decode();return im
+})).then(images=>{
+ let render=gl&&gl.getParameter(gl.MAX_TEXTURE_SIZE)>=W?setup(images):null;
+ if(!render){
+ let dest=art;
+ if(gl){dest=document.createElement('canvas');art.before(dest);art.hidden=true;art.style.display='none';new ResizeObserver(()=>{dest.width=art.width;dest.height=art.height}).observe(stage);dest.width=art.width;dest.height=art.height;gl=null}
+ render=simple(images,dest)
+ }
+ art.addEventListener('webglcontextlost',e=>e.preventDefault());
+ art.addEventListener('webglcontextrestored',()=>{render=setup(images);resize()});
+ let old='';
+ function animate(now){
+ let dt=Math.min(.065,Math.max(0,(now-last)*.001));last=now;
+ if(automatic){phase+=dt*PI/5;tx=sin(phase);ty=sin(2*phase-.38);tz=.19*(1-cos(phase))}
+ if(!reduced||automatic)t+=dt*PI/5;
+ let k=1-exp(-dt*(automatic?9:12));x+=(tx-x)*k;y+=(ty-y)*k;z+=(tz-z)*k;
+ let key=[x.toFixed(4),y.toFixed(4),z.toFixed(4),art.width].join();
+ if(!reduced||automatic||old!==key){render();light();old=key}
+ requestAnimationFrame(animate)
+ }
+ resize();animate(performance.now());$('status').hidden=true
+}).catch(e=>{console.error(e);$('status').textContent='海报未能载入，请用新版 Chrome 或 Safari 打开。'})
+</script></body></html>

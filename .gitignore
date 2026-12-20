@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+*.rgba
+*.raw
+*.rgb
+*.log
+*.mbtree
+work/reel/render
+work/gh-compact.json
+sites/spatial-posters/
+github/spatial-posters/

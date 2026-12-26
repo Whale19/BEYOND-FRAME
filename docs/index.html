@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>空间海报 · 五张 2.5D 互动海报</title><link rel="icon" type="image/svg+xml" href="./mark.svg"><meta name="description" content="用鼠标或手指探索五张 2.5D 互动海报，切换视角、放大细节，也可以对照原图。"><link rel="preload" as="image" href="./ice/cover.webp">
+<title>BEYOND FRAME · 五张 2.5D 互动海报</title><link rel="icon" type="image/svg+xml" href="./mark.svg"><meta name="description" content="用鼠标或手指探索五张 2.5D 互动海报，切换视角、放大细节，也可以对照原图。"><link rel="preload" as="image" href="./ice/cover.webp">
 <style>
 *{box-sizing:border-box}body{margin:0;--tone:#92dfff;font:15px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#090b12;color:#f8f9ff;min-height:100vh}
 body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 40% 22%,var(--tone),transparent 69%);opacity:.13}
@@ -38,23 +38,24 @@ footer{border-top:1px solid #ffffff1c;margin-top:22px;padding-top:14px;color:#ad
 body{font-size:16px}.tools button{border-radius:8px;width:auto;height:38px;padding:0 13px;font-size:14px}.counter,.eyebrow,footer,.start{font-size:14px}.start{font-size:16px}#scan{gap:7px}.actions{gap:22px;color:#d1dcef}#scan:hover{color:var(--tone)}.actions svg{width:16px}
 dialog{padding:24px;border:1px solid #ffffff28;border-radius:18px;color:#f8fbff;background:#101626;text-align:center;max-width:90vw}dialog::backdrop{background:#050715c9}dialog img{max-width:70vw;height:auto;border-radius:6px}h3{margin:0 0 17px;letter-spacing:.05em}form button{margin:16px auto 0;color:var(--tone);padding:6px 28px}
 @media(max-width:760px){.tools button{padding:0 9px}.start{font-size:14px}.counter{display:none}footer{font-size:14px}.actions{justify-content:space-between;width:100%}h1{letter-spacing:.05em}.label{bottom:7%}}@media(max-width:355px){.tools button{padding:0 6px}.tools{gap:4px}h1 svg{display:none}}
+@media(max-width:520px){h1{font-size:13px;letter-spacing:1px}h1 svg{width:21px}.counter{display:none}}
 </style>
 </head>
 <body>
 <main>
-<header><h1><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m2 11 16-8 16 8-16 8z" fill="currentColor" fill-opacity=".22"/><path d="m2 18 16 8 16-8M2 25l16 8 16-8"/></svg>空间海报<span class="eyebrow">2.5D INTERACTIVE POSTERS</span></h1>
+<header><h1><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m2 11 16-8 16 8-16 8z" fill="currentColor" fill-opacity=".22"/><path d="m2 18 16 8 16-8M2 25l16 8 16-8"/></svg>BEYOND FRAME<span class="eyebrow">一帧之内，多重视角</span></h1>
 <div class="tools"><div class="counter"><strong id="index">01</strong> / 05</div>
 <button aria-label="上一张" id="prev">上一张</button>
 <button aria-label="下一张" id="next">下一张</button></div></header>
-<a id="feature"><img id="cover" alt=""><div class="label"><h2 id="heading"></h2><span class="start">进入互动</span></div></a>
+<a id="feature"><img id="cover" alt=""><div class="label"><h2 id="heading"></h2><span class="start">进入工作室</span></div></a>
 <nav aria-label="五张互动海报" id="items"></nav>
-<footer><span>点击海报，移动鼠标或用手指滑动来改变视角。</span><div class="actions"><button id="scan"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v4h4v3m0-7v1m-7 6h1"/></svg>合集二维码</button><button id="copy"><svg viewBox="0 0 24 24"><path d="M9 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m4 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span id="info" aria-live="polite">复制作品链接</span></button></div><input id="manual" readonly hidden aria-label="作品链接"></footer>
+<footer><span>滑动探索视差，拆解图层，录制自己的镜头。</span><div class="actions"><button id="scan"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v4h4v3m0-7v1m-7 6h1"/></svg>合集二维码</button><button id="copy"><svg viewBox="0 0 24 24"><path d="M9 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m4 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span id="info" aria-live="polite">复制作品链接</span></button></div><input id="manual" readonly hidden aria-label="作品链接"></footer>
 </main><dialog aria-label="合集二维码" id="qr"><h3>扫码打开海报合集</h3><img src="./qr.png" width="280" height="280" alt="空间海报合集二维码"><form method="dialog"><button>关闭</button></form></dialog>
 <script>
 const data=[{"name":"冰雪星幕","file":"./ice/","src":"./ice/cover.webp","thumb":"./ice/thumb.webp","color":"#92dfff"},{"name":"星轨幻影","file":"./orbit/","src":"./orbit/cover.webp","thumb":"./orbit/thumb.webp","color":"#ffd892"},{"name":"水墨清音","file":"./ink/","src":"./ink/cover.webp","thumb":"./ink/thumb.webp","color":"#93f1dc"},{"name":"金伞流光","file":"./gold/","src":"./gold/cover.webp","thumb":"./gold/thumb.webp","color":"#ffc981"},{"name":"霓光之城","file":"./neon/","src":"./neon/cover.webp","thumb":"./neon/thumb.webp","color":"#ffb8ee"}], el=id=>document.getElementById(id), fmt=i=>String(i+1).padStart(2,'0');
 let current=-1, timer;
 const links=data.map((item,i)=>{
- const link=document.createElement('a'); link.href=item.file;
+ const link=document.createElement('a'); link.href='./studio/?p='+item.file.split('/')[1];
  const image=document.createElement('img');image.alt='';image.src=item.thumb;
  let title=document.createElement('span');title.className='caption';
  title.textContent=item.name;
@@ -67,7 +68,7 @@ function show(i){
  i=(i+data.length)%data.length;if(current===i)return;
  current=i;let item=data[i];el('index').textContent=fmt(i);
  document.body.style.setProperty('--tone',item.color);
- el('feature').href=item.file;el('cover').src=item.src;el('heading').textContent=item.name;
+ el('feature').href='./studio/?p='+item.file.split('/')[1];el('cover').src=item.src;el('heading').textContent=item.name;
  links.forEach((l,j)=>l.setAttribute('aria-current',String(i===j)));
  el('manual').hidden=true;el('info').textContent='复制作品链接';
 }

@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BEYOND FRAME · 交互影像工作室</title><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="../" id="home"><img src="../mark.svg" width="28" alt=""> BEYOND FRAME</a>
+<nav id="modes"><button>沉浸体验</button><button>空间解构</button><button>镜头创作</button></nav>
+<div class="tools"><button id="sound">环境音</button><button id="gyro">体感</button><button id="wide">全屏</button></div></header>
+<main>
+<section id="viewer"><div class="title"><h1 id="title"></h1><span id="count"></span><span id="status">载入中</span></div>
+<div id="stage"><canvas width="1440" height="664" id="art" aria-label="滑动改变视角，双指缩放或滚轮推近，双击回中"></canvas><canvas id="effects"></canvas><div id="msg">正在读取高清原画…</div></div>
+<div class="bar"><span id="hint"></span><button id="reset">回中</button><button id="original">原图</button><a id="classic">经典版 ↗</a></div>
+<div id="films"></div></section>
+<aside>
+<section id="live">
+<h2>EXPERIENCE <small>01</small></h2>
+<div class="group" id="looks"><button>原画</button><button>电影</button><button>沉浸</button><button>实验</button></div>
+<div class="group" id="switches"><button id="frame">破框</button><button id="light">追光</button><button id="dust">粒子</button><button id="breathe">微动</button></div>
+<p id="theme"></p>
+</section>
+<section id="lab" hidden>
+<h2>EXPLORE <small>02</small></h2>
+<div class="group" id="inspect"><button>拆分图层</button><button>原图</button><button>AI 深度</button><button>修正深度</button><button>误差标注</button><button>原始视差</button><button>修正视差</button><button>左右对照</button></div>
+<div id="explode"><div id="plane" class="group"><button>背景</button><button>人物</button><button>前景</button></div>
+<label>间距<input type="range" id="gap" value="75"></label><label>角度<input type="range" id="angle" min="-67" max="67" value="-36"></label>
+<div class="group"><button id="mask">查看遮罩</button><button id="merge">合成</button></div></div>
+<div id="compare" hidden><label>分界<input type="range" id="split" value="50"></label><button id="pair">对照深度图</button></div>
+<p id="desc"></p><a id="saveMap" download>保存当前视图 ↓</a>
+<p>Depth Anything V2 Small · 亮近暗远<br>遮罩为近似分区，遮挡补全仅供示意。</p></section>
+<section id="create" hidden>
+<h2>CREATE <small>03</small></h2>
+<div id="takes" class="group"><button>缓慢推镜</button><button>横向移镜</button><button>环绕视差</button><button>焦点转移</button><button>滑动变焦</button></div>
+<div class="bar"><button id="capture">● 录轨迹</button><button id="replay">▷ 回放</button><output id="timer">0.0 s</output></div>
+<input type="range" id="seek" aria-label="时间线" max="1000" value="0">
+<div class="group"><button id="export">导出视频</button><button id="json">保存轨迹</button><button id="import">导入</button><input type="file" id="file" accept=".json" hidden></div><a id="movie" hidden>下载视频 ↓</a>
+<p id="help">选择预设或录制最多 30 秒。优先逐帧导出 30 fps，兼容模式实时录制。开启环境音可带声音导出。</p></section>
+<section id="camera"><h2>CAMERA <button id="defaults">重置参数</button></h2>
+<div class="group" id="focusModes"><button>跟随对焦</button><button>点按锁焦</button><button>手动</button></div>
+<div id="sliders"></div></section>
+</aside></main>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script></body></html>
